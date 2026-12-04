@@ -8,7 +8,7 @@ function GameInfo({ levelName, levelDescription, worldName, tier, pegsRemaining,
     <div className="game-info">
       {worldName && (
         <p className="world-label">
-          {worldName} · {TIERS[tier] || ""}
+          {worldName} <span className={`tier-badge tier-${tier}`}>{TIERS[tier] || ""}</span>
         </p>
       )}
       <h2>{levelName}</h2>

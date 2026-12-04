@@ -14,7 +14,7 @@ import React from "react";
  *  - isHammerModeActive (boolean): True if the hammer power-up is currently active.
  *  - hint ("from" | "to" | undefined): highlights the cells of the suggested move.
  */
-function Cell({ type, hasPeg, isSelected, onClick, isHammerModeActive, hint }) {
+function Cell({ type, hasPeg, isSelected, onClick, isHammerModeActive, hint, colorIndex = 0 }) {
   let className = "cell";
   let content = null;
   let ariaLabel = "";
@@ -38,7 +38,7 @@ function Cell({ type, hasPeg, isSelected, onClick, isHammerModeActive, hint }) {
         className += " selected";
         ariaLabel = "Selected peg";
       }
-      content = <div className="peg"></div>;
+      content = <div className={`peg peg-c${colorIndex}`}></div>;
     } else {
       // Empty hole
       className += " empty-hole";

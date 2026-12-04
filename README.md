@@ -4,7 +4,7 @@ A peg-solitaire puzzle game (React + Capacitor). Jump a peg over a neighbour int
 clear the board down to a single peg. **1000 levels · 20 worlds · every level provably solvable.**
 
 ## Features
-- **1000 levels in 20 worlds** (50 each), ramping from a 2-peg tutorial to 24-peg boards. Your 36 handmade levels are
+- **1000 levels in 20 worlds** (50 each), growing from a 2-peg tutorial to 33-peg boards. Your 36 handmade levels are
   kept (names and descriptions intact) and slotted into the curve by difficulty.
 - **Level map** with world tabs, locks, and star ratings. Levels unlock in order.
 - **Stars:** 3 = solved with no help, 2 = up to two helps, 1 = more. *Helps* = undo, hammer, or hint.
@@ -37,26 +37,36 @@ npx cap open android   # or: npx cap open ios
 ```
 
 ## How the levels are made
-Hand-designing 1000 boards isn't realistic, and random boards are often unsolvable. Instead the generator plays
-**backwards**: it starts from one peg on an empty board and repeatedly "un-jumps" until it has the target number of
-pegs. Played forward, those moves are a guaranteed solution, which is stored with the level (powering instant hints).
+Every level is a **picture drawn in pegs**, like the Tree, Question-mark and Omega levels you built by hand:
 
-For each level the generator builds ~12 candidate boards and picks one by **hardness**: the average number of pegs
-left by random play, blended with the share of reachable positions that are dead ends. Hardness rises through each
-world and resets at the next one, so every world opens gently with a new board shape.
+| Peg count | Pictures |
+|---|---|
+| 2 – 8 | polyominoes (domino, tetrominoes, pentominoes "F I L N P T U V W X Y Z", bigger "clusters") and "broken" versions with a peg missing |
+| 8 – 20 | letters and digits, plus shapes filled with patterns |
+| 10 – 33 | shapes (Elbow, Tee, Diamond, Ring, Bridge, Stairs, Cross…) and symmetric Butterflies / Mandalas / Swiss boards, filled with **Solid, Checker, Stripes, Pillars, Lattice, Outline, Core, Wide Checker, Zigzag, Bands, Crosshatch, Double Rows/Columns** |
 
-Three independent checks guard quality: (1) the construction proof is replayed during generation, (2) an exhaustive
-solver cross-checks every board small enough to search, (3) `tools/verify-levels.mjs` replays all stored solutions
-from scratch and rejects duplicates (including rotated/mirrored copies). It runs automatically before every build.
+Each picture is placed on boards with different amounts of empty space (and some boards are the shape itself, like your
+Tree level). A solver then keeps **only the boards that can really be won**, and scores their difficulty (how many pegs
+random play leaves behind). `tools/build-levels.mjs` assembles the final 1000: **the peg count never goes down from one
+level to the next (2 → 33)**, and within each peg count the puzzles get harder. Your 36 handmade levels are slotted in by
+peg count.
+
+Quality checks: the solver's solution is replayed move by move for every level, and `tools/verify-levels.mjs` rejects
+duplicates (including rotated/mirrored copies). It runs automatically before every build.
 
 ### Regenerating or extending levels
 ```bash
-npm run levels                      # generate → merge → verify (≈ 6 minutes)
-node tools/generate-levels.mjs --worlds 3-5 --seed 7   # regenerate only some worlds / use another seed
-npm run levels:build && npm run levels:verify
+npm run levels            # build pools -> assemble 1000 levels -> verify (≈ 6 minutes)
+npm run levels:build && npm run levels:verify    # re-assemble from the existing pools only (seconds)
+node tools/generate-levels.mjs --only blob --tag blob3 --seed 5 --count 7000 --states 60000   # add more boards
 ```
-Tune the curve in `tools/generate-levels.mjs` (`pegsFor`, `WORLD_NAMES`, `PER_WORLD`) and add board shapes in
-`tools/shapes.mjs`. Output is deterministic for a given seed.
+Add pictures in `tools/glyphs.mjs` (fonts, patterns) and shapes in `tools/shapes.mjs`; tune the peg curve in
+`tools/common.mjs`. Output is deterministic for a given seed.
+
+## Colour theme
+Candy-bright and playful: a multicolour gradient background, an indigo board, glossy pegs in six colours, a different
+colour per button, and a unique hue for each of the 20 worlds on the level map. All colours live in the `v3 THEME`
+block at the end of `src/App.css` (CSS variables at the top of that block).
 
 ## Project layout
 ```
@@ -65,5 +75,5 @@ src/levelsData.js           decodes the JSON for the game
 src/lib/pegSolver.mjs       solver shared by the game (hints) and the generator
 src/lib/{storage,hints,sound}.js
 src/components/LevelMap.js  world / level picker
-tools/                      generator, merger, verifier, shape library (+ tools/out/ per-world output)
+tools/                      level generator, builder, verifier, picture library (+ tools/out/ candidate pools)
 ```

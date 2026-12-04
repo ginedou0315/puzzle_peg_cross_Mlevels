@@ -61,10 +61,22 @@ const families = {
   diag: () => { const o = []; for (let k = 4; k <= 9; k++) for (let t = 2; t <= 3; t++) o.push(grid(k, k, (x, y) => Math.abs(x - y) < t)); return o; },
 };
 
+/** Symmetries that map the mask onto itself: mirror L/R, mirror U/D, 180° turn, and (square masks) both diagonals. */
+export function symsOf(mask) {
+  const h = mask.length, w = mask[0].length;
+  const all = {
+    lr: (r, c) => [r, w - 1 - c],
+    ud: (r, c) => [h - 1 - r, c],
+    rot: (r, c) => [h - 1 - r, w - 1 - c],
+  };
+  if (h === w) { all.diag = (r, c) => [c, r]; all.adiag = (r, c) => [w - 1 - c, h - 1 - r]; }
+  return Object.values(all).filter((f) => mask.every((row, r) => [...row].every((ch, c) => { if (ch !== "#") return true; const [a, b] = f(r, c); return mask[a]?.[b] === "#"; })));
+}
+
 export const FAMILY_ORDER = ["line", "rect", "L", "plus", "T", "U", "diamond", "ring", "H", "stairs", "fatplus", "diag"];
 export const FAMILY_LABEL = {
   line: "Line", rect: "Block", L: "Elbow", plus: "Plus", T: "Tee", U: "Horseshoe", diamond: "Diamond", ring: "Ring",
-  H: "Bridge", stairs: "Stairs", fatplus: "Cross", diag: "Ribbon", swiss: "Swiss", blob: "Blob", blob4: "Mandala",
+  H: "Bridge", stairs: "Stairs", fatplus: "Cross", diag: "Ribbon", swiss: "Swiss", blob: "Butterfly", blob4: "Mandala",
 };
 
 let cache = null;
@@ -95,7 +107,7 @@ export function randomMask(kind, cellsTarget, rng) {
   const set = new Set();
   const add = (x, y) => {
     set.add(x + "," + y);
-    if (kind !== "blob") set.add(W - 1 - x + "," + y);               // mirror left/right
+    set.add(W - 1 - x + "," + y);                                    // mirror left/right (all kinds)
     if (kind === "blob4") { set.add(x + "," + (H - 1 - y)); set.add(W - 1 - x + "," + (H - 1 - y)); } // + up/down
   };
   if (kind === "swiss") {

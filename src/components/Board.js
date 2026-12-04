@@ -86,6 +86,7 @@ function Board({ boardState, selectedPeg, onCellClick, isHammerModeActive, hintM
                   }
                 }}
                 isHammerModeActive={isHammerModeActive} // Pass the prop down
+                colorIndex={(rowIndex * 2 + colIndex * 3) % 6}
                 hint={
                   hintMove && hintMove.from[0] === rowIndex && hintMove.from[1] === colIndex
                     ? "from"

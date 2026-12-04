@@ -55,6 +55,7 @@ function LevelMap({ levels, worlds, progress, currentLevelIndex, unlockAll, onSe
               aria-selected={x.index === world}
               className={`world-tab ${x.index === world ? "active" : ""} ${isUnlocked(x.from - 1) ? "" : "locked"}`}
               onClick={() => setWorld(x.index)}
+              style={{ "--hue": x.index * 18 }}
               title={`${x.name}${isUnlocked(x.from - 1) ? "" : " (locked)"}`}
             >
               {x.index + 1}
@@ -62,7 +63,7 @@ function LevelMap({ levels, worlds, progress, currentLevelIndex, unlockAll, onSe
           ))}
         </div>
 
-        <div className="map-grid">
+        <div className="map-grid" style={{ "--hue": world * 18 }}>
           {inWorld.map((l) => {
             const index = l.id - 1;
             const open = isUnlocked(index);

@@ -511,3 +511,176 @@ footer { margin-top: 20px; font-size: 0.85em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* =====================================================================
+   v3 THEME — modern & playful: candy gradient, indigo board, glossy multicolour pegs
+   (later rules override the older palette above)
+   ===================================================================== */
+:root {
+  --page-bg: #fff4e0;
+  --container-bg: #ffffff;
+  --container-shadow: rgba(88, 60, 200, 0.22);
+  --title-color: #4a2fd1;
+  --text-color: #2b2559;
+  --text-secondary-color: #6b6591;
+
+  --ink: #2b2559;
+  --violet: #6c4bff;  --violet-dark: #5233e0;
+  --coral: #d63c57;   --coral-dark: #b92f48;
+  --amber: #ffb703;   --amber-dark: #e29c00;
+  --mint: #12b886;    --mint-dark: #0b946b;
+  --sky: #2f6df6;     --sky-dark: #1f56d4;
+  --pink: #f15bb5;
+
+  --board-grad: linear-gradient(145deg, #3b2f9e 0%, #2a1f78 55%, #231a66 100%);
+  --hole-bg: radial-gradient(circle at 50% 40%, #1a1257 0%, #231a66 70%);
+  --cell-non-playable-bg: rgba(255, 255, 255, 0.07);
+
+  --button-primary-bg: var(--mint);
+  --button-primary-hover-bg: var(--mint-dark);
+  --button-secondary-bg: var(--sky);
+  --button-secondary-hover-bg: var(--sky-dark);
+  --button-disabled-bg: #d9d6ee;
+  --button-disabled-text-color: #9a95c0;
+
+  --feedback-success-bg: #d3f9e6; --feedback-success-text: #0b6e4f;
+  --feedback-error-bg: #ffe0e6;   --feedback-error-text: #a81e3b;
+  --feedback-info-bg: #e5e0ff;    --feedback-info-text: #3d2bb0;
+  --level-selector-border: #d6d0ff;
+  --level-selector-bg: #f2efff;
+  --peg-selected-color: #ffffff;
+}
+
+body {
+  font-family: "Fredoka", "Nunito", "Segoe UI Rounded", "Trebuchet MS", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 12%, #ffd1e8 0, transparent 38%),
+    radial-gradient(circle at 92% 8%, #c6ecff 0, transparent 36%),
+    radial-gradient(circle at 85% 90%, #d8ffd6 0, transparent 38%),
+    radial-gradient(circle at 10% 92%, #ffe9a8 0, transparent 36%),
+    #fff4e0;
+  background-attachment: fixed;
+}
+button, select { font-family: inherit; }
+
+.app-container {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(6px);
+  border: 3px solid #fff;
+  border-radius: 28px;
+  box-shadow: 0 18px 50px var(--container-shadow), 0 2px 0 #fff inset;
+}
+
+.game-title {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: linear-gradient(90deg, #ff4d6d, #ff9f1c 25%, #12b886 50%, #2f6df6 75%, #9b5de5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --- info card --- */
+.game-info {
+  background: linear-gradient(180deg, #ffffff, #f7f4ff);
+  border: 2px solid #e4defe;
+  border-radius: 20px;
+  box-shadow: 0 6px 0 #e4defe;
+}
+.game-info h2 { color: var(--violet-dark); }
+.world-label { color: var(--text-secondary-color); }
+.tier-badge { display: inline-block; margin-left: 6px; padding: 2px 10px; border-radius: 999px; font-size: 0.95em; font-weight: 600; letter-spacing: 0.03em; color: #fff; }
+.tier-1 { background: #12b886; } .tier-2 { background: #2f6df6; } .tier-3 { background: #f08c00; }
+.tier-4 { background: #d63c57; } .tier-5 { background: #8f3df0; }
+
+/* --- buttons: chunky, pill-shaped, each its own colour --- */
+.game-controls button, .powerup-controls button, .map-button, .sound-button, .modal-actions button, .all-levels-complete button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 1em;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+.game-controls button:hover:not(:disabled), .powerup-controls button:hover:not(:disabled), .map-button:hover, .sound-button:hover, .modal-actions button:hover { filter: brightness(1.08); }
+.game-controls button:active:not(:disabled), .powerup-controls button:active:not(:disabled), .map-button:active, .sound-button:active, .modal-actions button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22); }
+.game-controls button:focus-visible, .powerup-controls button:focus-visible, .map-button:focus-visible, .sound-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--violet); }
+.game-controls button:disabled, .powerup-controls button:disabled { background: var(--button-disabled-bg) !important; color: var(--button-disabled-text-color); box-shadow: 0 4px 0 #c2bde6; cursor: not-allowed; }
+
+.game-controls button:nth-child(1) { background: var(--sky); }                       /* Reset */
+.game-controls button:nth-child(2) { background: var(--violet); }                    /* Undo */
+.game-controls button:nth-child(3) { background: var(--amber); color: #3a2a00; }     /* Hint */
+.game-controls .button-primary { background: linear-gradient(135deg, #12b886, #2fd6a3); color: #053d2c; animation: bounce-in 0.5s ease both; }
+.hammer-button { background: var(--coral); }
+.hammer-button.active { background: #ff6b81; box-shadow: 0 0 0 4px #fff, 0 0 18px 4px var(--coral); }
+.map-button { background: var(--mint); }
+.sound-button { background: var(--pink); min-width: 48px; padding: 8px 12px; }
+.modal-actions .button-primary { background: var(--mint); }
+.modal-actions button { background: var(--violet); }
+@keyframes bounce-in { 0% { transform: scale(0.6); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* --- the board --- */
+.board {
+  background: var(--board-grad);
+  border: 4px solid #fff;
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 10px 0 #1b1352, 0 18px 30px rgba(43, 31, 120, 0.35), inset 0 0 22px rgba(255, 255, 255, 0.08);
+}
+.cell.non-playable { background: var(--cell-non-playable-bg); border-radius: 10px; }
+.cell.empty-hole {
+  background: var(--hole-bg);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.cell.empty-hole:hover { background: radial-gradient(circle at 50% 40%, #3b2f9e, #2a1f78); border-style: solid; border-color: rgba(255, 255, 255, 0.45); }
+
+/* glossy pegs in six candy colours */
+.peg {
+  --p1: #ff9aa8; --p2: #ff3d5a;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0 11%, rgba(255, 255, 255, 0) 12%),
+    radial-gradient(circle at 40% 35%, var(--p1), var(--p2) 70%);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28), 0 7px 10px rgba(0, 0, 0, 0.3), inset 0 -4px 6px rgba(0, 0, 0, 0.18);
+}
+.peg-c0 { --p1: #ff9aa8; --p2: #ff3d5a; }  /* strawberry */
+.peg-c1 { --p1: #ffe27a; --p2: #ffb703; }  /* lemon */
+.peg-c2 { --p1: #7df0c4; --p2: #12b886; }  /* mint */
+.peg-c3 { --p1: #8fc2ff; --p2: #2f6df6; }  /* blueberry */
+.peg-c4 { --p1: #ffa3dd; --p2: #f15bb5; }  /* bubblegum */
+.peg-c5 { --p1: #c9a8ff; --p2: #8f3df0; }  /* grape */
+.cell.selected .peg {
+  background-color: transparent;
+  transform: scale(1.18);
+  box-shadow: 0 0 0 4px #fff, 0 0 20px 8px rgba(255, 255, 255, 0.65), 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+.cell.hint-from .peg { box-shadow: 0 0 0 4px #fff, 0 0 0 8px #ffd23f, 0 0 18px 8px rgba(255, 210, 63, 0.9); }
+.cell.hint-to { border: 3px solid #ffd23f !important; box-shadow: 0 0 16px 4px rgba(255, 210, 63, 0.8), inset 0 3px 6px rgba(0, 0, 0, 0.4); }
+.game-area.hammer-mode-active .cell.hammer-targetable .peg:hover { outline: 3px solid #fff; box-shadow: 0 0 0 6px var(--coral), 0 0 16px 6px var(--coral); }
+
+/* --- messages --- */
+.feedback-message { border-radius: 16px; font-weight: 500; border: 2px solid rgba(0, 0, 0, 0.06); }
+.feedback-message.warning { background: #fff0c2; color: #7a5200; }
+
+/* --- win stars --- */
+.win-stars .on { color: #ffc400; text-shadow: 0 3px 0 #e29c00, 0 0 18px rgba(255, 196, 0, 0.7); }
+.win-stars .off { color: #d9d6ee; }
+
+/* --- level map: every world has its own hue --- */
+.modal-content { border-radius: 26px; border: 3px solid #fff; background: #fffdf8; }
+.modal-content h3, .map-header h3 { color: var(--violet-dark); }
+.world-tab { background: hsl(var(--hue, 260) 90% 93%); border: 2px solid hsl(var(--hue, 260) 70% 78%); border-radius: 12px; font-family: inherit; font-weight: 600; color: hsl(var(--hue, 260) 60% 28%); }
+.world-tab.active { background: hsl(var(--hue, 260) 75% 48%); border-color: hsl(var(--hue, 260) 75% 38%); color: #fff; box-shadow: 0 3px 0 hsl(var(--hue, 260) 75% 32%); }
+.map-level { border-radius: 14px; border: 2px solid hsl(var(--hue, 260) 60% 82%); background: hsl(var(--hue, 260) 100% 97%); box-shadow: 0 3px 0 hsl(var(--hue, 260) 50% 85%); }
+.map-level:hover:not(:disabled) { border-color: hsl(var(--hue, 260) 75% 55%); transform: translateY(-2px); }
+.map-level.done { background: linear-gradient(160deg, hsl(var(--hue, 260) 95% 90%), hsl(var(--hue, 260) 90% 82%)); border-color: hsl(var(--hue, 260) 65% 62%); }
+.map-level.current { border-color: #ff6b81; box-shadow: 0 0 0 3px #ff6b81; }
+.map-level.locked { background: #efecf9; border-color: #ddd8f0; box-shadow: none; color: #a39dc8; }
+.map-stars .on { color: #ffb703; }
+
+.link-button { color: var(--coral); }
+footer { color: var(--text-secondary-color); }

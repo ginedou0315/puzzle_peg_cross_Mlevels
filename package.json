@@ -21,7 +21,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "levels:generate": "node tools/generate-levels.mjs --worlds 0-19",
+    "levels:generate": "node tools/generate-levels.mjs --only poly --states 60000 && node tools/generate-levels.mjs --only glyph --states 60000 && node tools/generate-levels.mjs --only fill --tag fill1 --fams rect,L,plus,T --states 60000 && node tools/generate-levels.mjs --only fill --tag fill2 --fams U,diamond,ring,H --states 60000 && node tools/generate-levels.mjs --only fill --tag fill3 --fams stairs,fatplus,diag --states 60000 && node tools/generate-levels.mjs --only blob --states 60000 --count 7000 && node tools/generate-levels.mjs --only blob --tag blob2 --seed 77 --states 60000 --count 7000",
     "levels:build": "node tools/build-levels.mjs",
     "levels:verify": "node tools/verify-levels.mjs",
     "levels": "npm run levels:generate && npm run levels:build && npm run levels:verify",

@@ -1,2 +1,3 @@
 0000000000000000000000000000000000000000 f6de42bf8addb6c6acb869dc5eb032aeebda3428 root <root@vm.(none)> 1796335568 +0000	branch: Created from HEAD
 f6de42bf8addb6c6acb869dc5eb032aeebda3428 e6d4146405d9d18d14b398e8bccb047e5b950993 Claude <noreply@anthropic.com> 1796335568 +0000	commit: Expand to 1000 verified levels in 20 worlds; add level map, stars, hints, sound, PWA fixes, Pages deploy
+e6d4146405d9d18d14b398e8bccb047e5b950993 4c8ead1e608d2fcc5a1859fc6ddbfb8579f2b57d Claude <noreply@anthropic.com> 1796375527 +0000	commit: Picture-based levels with rising peg count (2-33), colourful theme
